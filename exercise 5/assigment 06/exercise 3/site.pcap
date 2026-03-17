@@ -1,0 +1,12 @@
+from scapy.all import *
+
+
+ethernet = Ether(src="00:0c:29:2b:6b:d4", dst="00:0c:29:82:4d:6d")
+ip = IP(src="10.0.0.4", dst="10.0.0.3")
+udp = UDP(sport=1194, dport=1194)
+
+payload = "This is a simulated VPN traffic payload."
+
+packet = ethernet / ip / udp / payload
+
+wrpcap("simulated_traffic.pcap", packet)
